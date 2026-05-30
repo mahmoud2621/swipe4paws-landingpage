@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swipe4Paws — Find Your Perfect Pet</title>
+  <meta name="description" content="Swipe4Paws is a pet rehoming marketplace connecting pet owners who need to rehome their animals with verified adopters.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF7F2;
+      --warm: #F2EBE0;
+      --brown: #3D2B1F;
+      --brown-mid: #6B4C38;
+      --orange: #E8601C;
+      --orange-light: #FFF0E8;
+      --green: #2D5A3D;
+      --green-light: #EAF2EC;
+      --text: #1E1410;
+      --muted: #7A6558;
+      --border: rgba(61,43,31,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,247,242,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--brown);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-paw { font-size: 1.4rem; }
+
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--brown); }
+
+    .hero {
+      padding: 100px 5% 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--orange-light);
+      color: var(--orange);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--brown);
+      margin-bottom: 20px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--orange);
+    }
+
+    .hero-body {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 440px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--brown);
+      color: var(--cream);
+    }
+    .btn-primary:hover { background: var(--orange); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--brown);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--brown); }
+
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .phone-frame {
+      width: 240px;
+      height: 480px;
+      background: var(--brown);
+      border-radius: 36px;
+      padding: 16px;
+      box-shadow: 0 40px 80px rgba(61,43,31,0.25);
+      position: relative;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: var(--cream);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-header {
+      background: var(--warm);
+      padding: 16px;
+      font-family: 'Fraunces', serif;
+      font-size: 0.85rem;
+      color: var(--brown);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pet-card {
+      flex: 1;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pet-img-placeholder {
+      flex: 1;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #F5C9A0, #E8A070);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+
+    .pet-info { padding: 4px 0; }
+    .pet-name { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 600; color: var(--brown); }
+    .pet-detail { font-size: 0.7rem; color: var(--muted); }
+
+    .swipe-btns {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      padding: 8px 0 4px;
+    }
+
+    .swipe-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .swipe-no  { background: #FFE8E8; }
+    .swipe-yes { background: var(--green-light); }
+
+    .float-badge {
+      position: absolute;
+      background: white;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--brown);
+      box-shadow: 0 8px 24px rgba(61,43,31,0.15);
+      white-space: nowrap;
+    }
+
+    .float-badge .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .badge-match {
+      top: 60px;
+      right: -60px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .badge-verified {
+      bottom: 100px;
+      left: -70px;
+      animation: float 3s ease-in-out infinite 1.5s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    section {
+      padding: 80px 5%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 600;
+      color: var(--brown);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .how-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+
+    .how-number {
+      font-family: 'Fraunces', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--orange);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .how-title {
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+
+    .how-body { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+    .trust-strip {
+      background: var(--warm);
+      border-radius: 24px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+
+    .trust-num {
+      font-family: 'Fraunces', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--brown);
+    }
+
+    .trust-label { font-size: 0.875rem; color: var(--muted); margin-top: 4px; }
+
+    .safety-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .safety-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .safety-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .safety-title { font-weight: 500; font-size: 0.95rem; color: var(--brown); margin-bottom: 4px; }
+    .safety-body { font-size: 0.825rem; color: var(--muted); line-height: 1.5; }
+
+    .payments-section {
+      background: var(--brown);
+      color: var(--cream);
+      border-radius: 32px;
+      padding: 60px;
+      margin: 0 5%;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .payments-section .section-label { color: #F5C9A0; }
+    .payments-section h2 { color: var(--cream); }
+    .payments-section .section-sub { color: rgba(250,247,242,0.7); }
+
+    .payment-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .payment-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .payment-card-title { font-weight: 500; color: var(--cream); margin-bottom: 6px; font-size: 0.95rem; }
+    .payment-card-body { font-size: 0.825rem; color: rgba(250,247,242,0.65); line-height: 1.5; }
+    .payment-pct {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #F5C9A0;
+      margin-bottom: 8px;
+    }
+
+    .contact-section {
+      text-align: center;
+      padding: 80px 5%;
+    }
+
+    .contact-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange-light);
+      color: var(--orange);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      margin-top: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--brown); }
+
+    .footer-links { display: flex; gap: 20px; }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+      .hero-btns { justify-content: center; }
+      .hero-visual { display: none; }
+      .how-grid { grid-template-columns: 1fr; }
+      .trust-strip { grid-template-columns: 1fr; gap: 24px; }
+      .safety-grid { grid-template-columns: 1fr; }
+      .payment-cards { grid-template-columns: 1fr; }
+      .payments-section { padding: 40px 28px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">
+    <span class="logo-paw">🐾</span> Swipe4Paws
+  </a>
+  <div class="nav-links">
+    <a href="#how-it-works">How it works</a>
+    <a href="#safety">Safety</a>
+    <a href="#contact">Contact</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </div>
+</nav>
+
+<div style="max-width:1100px;margin:0 auto;">
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">🐶 Pet rehoming marketplace</div>
+      <h1>Find a loving home for your <em>pet</em></h1>
+      <p class="hero-body">Swipe4Paws connects pet owners who need to rehome their animals with verified, caring adopters — safely, simply, and with full transparency.</p>
+      <div class="hero-btns">
+        <a href="#how-it-works" class="btn btn-primary">How it works</a>
+        <a href="#contact" class="btn btn-outline">Contact us</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-header">
+            <span>🐾 Swipe4Paws</span>
+            <span>📍 5 mi</span>
+          </div>
+          <div class="pet-card">
+            <div class="pet-img-placeholder">🐕</div>
+            <div class="pet-info">
+              <div class="pet-name">Max, 2 yrs</div>
+              <div class="pet-detail">Golden Retriever · 3.2 miles away</div>
+            </div>
+            <div class="swipe-btns">
+              <button class="swipe-btn swipe-no">✕</button>
+              <button class="swipe-btn swipe-yes">♥</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float-badge badge-match">
+        <span class="dot" style="background:#2D5A3D;"></span>It's a match! 🎉
+      </div>
+      <div class="float-badge badge-verified">
+        ✓ Verified adopter
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="how-it-works">
+  <div class="section-label">How it works</div>
+  <h2>Simple for everyone involved</h2>
+  <p class="section-sub">Whether you're rehoming a pet or looking to adopt, Swipe4Paws makes the process safe, transparent, and human.</p>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-number">01</div>
+      <div class="how-title">Create your profile</div>
+      <div class="how-body">Givers list their pet with photos, personality details, and rehoming reason. Seekers fill out a questionnaire about their lifestyle and home.</div>
+    </div>
+    <div class="how-card">
+      <div class="how-number">02</div>
+      <div class="how-title">Swipe and match</div>
+      <div class="how-body">Seekers browse pets in their area and swipe to express interest. Givers review interested adopters and accept or decline each one.</div>
+    </div>
+    <div class="how-card">
+      <div class="how-number">03</div>
+      <div class="how-title">Meet and rehome</div>
+      <div class="how-body">Matched pairs chat in-app, arrange a safe meetup, and complete the rehoming. Payments are processed securely when applicable.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="trust-strip">
+    <div>
+      <div class="trust-num">100%</div>
+      <div class="trust-label">Photo-verified users</div>
+    </div>
+    <div>
+      <div class="trust-num">EN / ES</div>
+      <div class="trust-label">Fully bilingual platform</div>
+    </div>
+    <div>
+      <div class="trust-num">0 fees</div>
+      <div class="trust-label">To list a pet for free</div>
+    </div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="section-label">Safety</div>
+  <h2>Built around trust</h2>
+  <p class="section-sub">Every feature on Swipe4Paws is designed with the safety of pets and people in mind.</p>
+  <div class="safety-grid">
+    <div class="safety-card">
+      <div class="safety-icon">✓</div>
+      <div>
+        <div class="safety-title">Photo verification</div>
+        <div class="safety-body">All users complete selfie-based photo verification before interacting on the platform. Verified accounts display a blue check badge.</div>
+      </div>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">🔒</div>
+      <div>
+        <div class="safety-title">Secure payments</div>
+        <div class="safety-body">Adoption fees are processed through Stripe with secure escrow. Funds are held until rehoming is confirmed by both parties.</div>
+      </div>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">🛡</div>
+      <div>
+        <div class="safety-title">Report and block</div>
+        <div class="safety-body">Users can report suspicious behavior and block other accounts at any time. Our team reviews all reports promptly.</div>
+      </div>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">📍</div>
+      <div>
+        <div class="safety-title">Safe meetup guidance</div>
+        <div class="safety-body">We recommend meetups in public, well-lit locations. The app suggests safe meetup zones and provides in-app communication throughout.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="padding: 0 0 80px;">
+  <div class="payments-section">
+    <div class="section-label">Payments</div>
+    <h2>Transparent pricing</h2>
+    <p class="section-sub">Swipe4Paws facilitates adoption fee payments between givers and seekers. We never set or keep the adoption fee — that's between the two parties.</p>
+    <div class="payment-cards">
+      <div class="payment-card">
+        <div class="payment-pct">Free</div>
+        <div class="payment-card-title">List a pet</div>
+        <div class="payment-card-body">Creating a listing and receiving inquiries is always free for givers. Set your own adoption fee or list for free.</div>
+      </div>
+      <div class="payment-card">
+        <div class="payment-pct">20%</div>
+        <div class="payment-card-title">Deposit option</div>
+        <div class="payment-card-body">Seekers can pay a 20% deposit to secure a match, with the remaining balance paid at meetup.</div>
+      </div>
+      <div class="payment-card">
+        <div class="payment-pct">$0</div>
+        <div class="payment-card-title">Cash agreements</div>
+        <div class="payment-card-body">Parties can agree to settle payments in cash at the meetup. This is recorded in the app for transparency.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="contact" class="contact-section">
+  <div class="section-label">Contact</div>
+  <div class="contact-card">
+    <h2 style="font-size:1.8rem;">Get in touch</h2>
+    <p style="color:var(--muted);font-size:0.9rem;margin-top:12px;line-height:1.7;">Have a question, need support, or want to report an issue? We're here to help. Reach out anytime and we'll respond within 24 hours.</p>
+    <a href="mailto:mahmoud2621@icloud.com" class="contact-email">
+      ✉ mahmoud2621@icloud.com
+    </a>
+    <p style="color:var(--muted);font-size:0.8rem;margin-top:20px;">Support available in English and Spanish.</p>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Swipe4Paws. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="mailto:mahmoud2621@icloud.com">Support</a>
+  </div>
+</footer>
+
+</body>
+</html>
